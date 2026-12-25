@@ -1,0 +1,94 @@
+:root {
+  color-scheme: light;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+
+  /* Light mode: Kertas Akademik Hangat */
+  --bg-page: #f7f5f0;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efece4;
+  --bg-hover: #e7e3d8;
+
+  --text-primary: #1c1917;
+  --text-secondary: #57534e;
+  --text-inverse: #ffffff;
+
+  --border-subtle: #dcd7cc;
+  --border-strong: #78716c;
+
+  --accent: #1e40af;
+  --accent-hover: #1e3a8a;
+  --accent-soft: #eff6ff;
+  --accent-text: #1e40af;
+
+  /* Status tokens (PRD Section 10) */
+  --status-neutral-bg: #efece4;
+  --status-neutral-text: #44403c;
+  --status-neutral-border: #a8a29e;
+
+  --status-blue-bg: #eff6ff;
+  --status-blue-text: #1d4ed8;
+  --status-blue-border: #93c5fd;
+
+  --status-amber-bg: #fef3c7;
+  --status-amber-text: #92400e;
+  --status-amber-border: #f59e0b;
+
+  --status-red-bg: #fee2e2;
+  --status-red-text: #991b1b;
+  --status-red-border: #ef4444;
+
+  --status-green-bg: #dcfce7;
+  --status-green-text: #166534;
+  --status-green-border: #22c55e;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.05);
+  --shadow-modal: 0 12px 32px rgba(28, 25, 23, 0.16);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-page: #121417;
+  --bg-surface: #1a1d23;
+  --bg-subtle: #242830;
+  --bg-hover: #2d323c;
+
+  --text-primary: #f3f2ee;
+  --text-secondary: #a8a6a1;
+  --text-inverse: #ffffff;
+
+  --border-subtle: #2e333d;
+  --border-strong: #6e7480;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #1e293b;
+  --accent-text: #93c5fd;
+
+  --status-neutral-bg: #242830;
+  --status-neutral-text: #d6d3cd;
+  --status-neutral-border: #6e7480;
+
+  --status-blue-bg: #1e293b;
+  --status-blue-text: #93c5fd;
+  --status-blue-border: #3b82f6;
+
+  --status-amber-bg: #2d2212;
+  --status-amber-text: #fcd34d;
+  --status-amber-border: #d97706;
+
+  --status-red-bg: #2d1619;
+  --status-red-text: #fca5a5;
+  --status-red-border: #dc2626;
+
+  --status-green-bg: #132a1e;
+  --status-green-text: #86efac;
+  --status-green-border: #16a34a;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-modal: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
