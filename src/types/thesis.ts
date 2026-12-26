@@ -14,6 +14,7 @@ export type NavSection = 'overview' | 'timeline' | 'tasks' | 'planb' | 'notes' |
 
 export interface ProjectInfo {
   id: string;
+  version: string;
   title: string;
   shortTitle: string;
   caseStudy: string;
@@ -22,6 +23,7 @@ export interface ProjectInfo {
   currentPlan: PlanId;
   planActivationReason: string;
   titleConfirmedWithAdvisor: boolean;
+  questAnimationsEnabled: boolean;
 }
 
 export interface PhaseChecklistItem {
@@ -34,6 +36,7 @@ export interface Phase {
   id: string;
   order: number;
   name: string;
+  regionName: string;
   startDate: string;
   endDate: string;
   description: string;
@@ -55,6 +58,7 @@ export interface Task {
   status: TaskStatus;
   completedAt?: string;
   notes?: string;
+  isRestDay?: boolean;
   excludedFromProgress?: boolean;
   excludeReason?: string;
 }
@@ -66,6 +70,8 @@ export interface Milestone {
   actualDate?: string;
   status: 'Belum dimulai' | 'Dikerjakan' | 'Selesai';
   isOfficialSchedule: boolean;
+  isBoss?: boolean;
+  bossTitle?: string;
   notes?: string;
 }
 

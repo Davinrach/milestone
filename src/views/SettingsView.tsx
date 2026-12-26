@@ -184,6 +184,28 @@ export function SettingsView({
                 </button>
               </div>
 
+              <div className="surface-subtle" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
+                <div>
+                  <strong>Animasi Quest Selesai</strong>
+                  <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
+                    {state.project.questAnimationsEnabled
+                      ? 'Aktif (notifikasi singkat saat XP bertambah atau berkurang)'
+                      : 'Dimatikan (tampilan tetap statis)'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() =>
+                    onUpdateProject({
+                      questAnimationsEnabled: !state.project.questAnimationsEnabled,
+                    })
+                  }
+                >
+                  {state.project.questAnimationsEnabled ? 'Matikan Animasi' : 'Aktifkan Animasi'}
+                </button>
+              </div>
+
               <div className="callout">
                 <strong style={{ fontSize: '0.875rem' }}>Penyimpanan Browser Lokal</strong>
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>

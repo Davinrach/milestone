@@ -23,6 +23,7 @@ export function App() {
   const {
     state,
     theme,
+    lastXpEvent,
     toggleTheme,
     updateTaskStatus,
     addTask,
@@ -157,6 +158,21 @@ export function App() {
           <span>Data tersimpan secara lokal di browser ini.</span>
         </div>
       </footer>
+
+      {lastXpEvent && (
+        <div
+          className={`xp-toast ${state.project.questAnimationsEnabled ? 'xp-toast-animated' : ''}`}
+          role="status"
+          aria-live="polite"
+        >
+          <strong style={{ display: 'block', fontSize: '0.875rem' }}>
+            {lastXpEvent.delta > 0 ? `+${lastXpEvent.delta} XP Diperoleh` : `${lastXpEvent.delta} XP Dibatalkan`}
+          </strong>
+          <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
+            {lastXpEvent.title}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

@@ -3,35 +3,39 @@ import type { DashboardState } from '../types/thesis';
 export const BASELINE_STATE: DashboardState = {
   project: {
     id: 'skripsi-2027',
+    version: '1.1',
     title:
-      'Perlindungan Data NIK dan Nomor KK Menggunakan AES-256-GCM dengan Blind Index HMAC-SHA256 pada Sistem Penerimaan Murid Baru (Studi Kasus: SMK Barunawati Surabaya)',
-    shortTitle: 'Perlindungan NIK & No. KK (AES-256-GCM + HMAC-SHA256) pada SPMB',
+      'Rancang Bangun Prototipe Perlindungan Data NIK dan Nomor KK Menggunakan AES-256-GCM dengan Blind Index HMAC-SHA256 pada Sistem Penerimaan Murid Baru (Studi Kasus: SMK Barunawati Surabaya)',
+    shortTitle: 'Rancang Bangun Prototipe Perlindungan NIK & No. KK (AES-256-GCM + HMAC-SHA256)',
     caseStudy: 'SMK Barunawati Surabaya',
     startDate: '2026-12-26',
     targetEndDate: '2027-06-18',
     currentPlan: 'A',
     planActivationReason: '',
     titleConfirmedWithAdvisor: false,
+    questAnimationsEnabled: true,
   },
   phases: [
     {
       id: 'phase-1',
       order: 1,
       name: 'Persiapan',
+      regionName: 'Wilayah 1: Gerbang Persiapan',
       startDate: '2026-12-26',
       endDate: '2027-01-05',
-      description: 'Menyiapkan surat izin penelitian, instrumen observasi, kerangka Bab I sampai III, dan dasar teknis kriptografi.',
+      description:
+        'Menyerahkan surat izin dari kampus, menyusun pertanyaan observasi, kerangka proposal Bab I sampai III, dan uji coba kecil enkripsi dengan data tiruan.',
       deliverables: [
         'Surat izin diserahkan dan dikonfirmasi sekolah',
-        'Kerangka Bab I, II, dan III',
-        'Checklist observasi alur SPMB',
-        'Catatan pemahaman dasar AES-256-GCM dan HMAC-SHA256',
+        'Pertanyaan dan checklist observasi siap',
+        'Kerangka proposal Bab I, II, dan III',
+        'Uji coba kecil enkripsi AES-256-GCM dan blind index HMAC-SHA256 dengan data tiruan',
       ],
       checklist: [
-        { id: 'c-1-1', label: 'Surat izin diserahkan ke SMK Barunawati Surabaya', done: false },
-        { id: 'c-1-2', label: 'Konfirmasi penerimaan surat izin dari pihak sekolah', done: false },
+        { id: 'c-1-1', label: 'Surat izin dari kampus diantar ke SMK Barunawati dan ada tanda terima', done: false },
+        { id: 'c-1-2', label: 'Konfirmasi penerimaan surat izin dan jadwal observasi 6 Jan 2027', done: false },
         { id: 'c-1-3', label: 'Kerangka Bab I, II, III selesai disusun', done: false },
-        { id: 'c-1-4', label: 'Checklist observasi dan wawancara siap digunakan', done: false },
+        { id: 'c-1-4', label: 'Uji coba kecil enkripsi, blind index, duplikat, dan ubah ciphertext selesai', done: false },
       ],
       blockers: '',
       status: 'Dikerjakan',
@@ -41,20 +45,21 @@ export const BASELINE_STATE: DashboardState = {
       id: 'phase-2',
       order: 2,
       name: 'Observasi & proposal',
+      regionName: 'Wilayah 2: Lembah Observasi',
       startDate: '2027-01-06',
       endDate: '2027-01-31',
-      description: 'Observasi alur SPMB di SMK Barunawati, wawancara panitia, identifikasi kebutuhan sistem, dan penyusunan draft Bab I sampai III.',
+      description:
+        'Observasi awal alur SPMB di sekolah (termasuk konfirmasi NIK/KK di biodata setelah login), wawancara panitia, identifikasi kebutuhan sistem, dan draft Bab I sampai III.',
       deliverables: [
-        'Catatan observasi alur SPMB',
-        'Hasil wawancara panitia',
-        'Daftar kebutuhan sistem',
-        'Identifikasi proses pengumpulan, penyimpanan, dan akses NIK/KK',
-        'Draft lengkap Bab I sampai III untuk konsultasi',
+        'Catatan observasi alur SPMB dan kepastian posisi input NIK/KK',
+        'Izin penggunaan cloning website SPMB untuk prototipe (tanpa data asli)',
+        'Hasil wawancara panitia dan daftar kebutuhan sistem',
+        'Draft lengkap Bab I sampai III untuk konsultasi pembimbing',
       ],
       checklist: [
-        { id: 'c-2-1', label: 'Observasi alur SPMB selesai dilakukan', done: false },
-        { id: 'c-2-2', label: 'Wawancara panitia SPMB terdokumentasi', done: false },
-        { id: 'c-2-3', label: 'Kebutuhan sistem dan alur data NIK/KK teridentifikasi', done: false },
+        { id: 'c-2-1', label: 'Observasi awal alur SPMB dan konfirmasi NIK/KK di biodata selesai', done: false },
+        { id: 'c-2-2', label: 'Izin penggunaan cloning website SPMB dikonfirmasi', done: false },
+        { id: 'c-2-3', label: 'Wawancara panitia SPMB terdokumentasi', done: false },
         { id: 'c-2-4', label: 'Draft Bab I sampai III dikonsultasikan ke dosen pembimbing', done: false },
       ],
       blockers: '',
@@ -65,9 +70,11 @@ export const BASELINE_STATE: DashboardState = {
       id: 'phase-3',
       order: 3,
       name: 'Sempro & revisi',
+      regionName: 'Wilayah 3: Benteng Sempro',
       startDate: '2027-02-01',
       endDate: '2027-02-20',
-      description: 'Finalisasi proposal, pemenuhan administrasi, pelaksanaan seminar proposal sesuai jadwal resmi kampus, dan penyelesaian revisi.',
+      description:
+        'Finalisasi proposal, pemenuhan administrasi, pelaksanaan seminar proposal sesuai jadwal resmi kampus, dan penyelesaian revisi.',
       deliverables: [
         'Naskah proposal final dan slide presentasi',
         'Berita acara seminar proposal',
@@ -76,7 +83,7 @@ export const BASELINE_STATE: DashboardState = {
       checklist: [
         { id: 'c-3-1', label: 'Persyaratan administrasi sempro terpenuhi', done: false },
         { id: 'c-3-2', label: 'Slide presentasi sempro siap', done: false },
-        { id: 'c-3-3', label: 'Seminar proposal terlaksana', done: false },
+        { id: 'c-3-3', label: 'Boss Sempro terlaksana sesuai jadwal resmi', done: false },
         { id: 'c-3-4', label: 'Revisi sempro disetujui', done: false },
       ],
       blockers: '',
@@ -87,9 +94,11 @@ export const BASELINE_STATE: DashboardState = {
       id: 'phase-4',
       order: 4,
       name: 'Analisis & prototipe',
+      regionName: 'Wilayah 4: Bengkel Kriptografi',
       startDate: '2027-02-21',
       endDate: '2027-03-31',
-      description: 'Perancangan database, alur enkripsi/dekripsi, serta implementasi AES-256-GCM dan blind index HMAC-SHA256 pada prototipe SPMB.',
+      description:
+        'Perancangan database, alur enkripsi/dekripsi, serta implementasi AES-256-GCM dan blind index HMAC-SHA256 pada prototipe SPMB.',
       deliverables: [
         'Dokumen analisis kebutuhan dan ancaman',
         'Skema database dengan pemisahan kunci di luar database',
@@ -108,9 +117,11 @@ export const BASELINE_STATE: DashboardState = {
       id: 'phase-5',
       order: 5,
       name: 'Pengujian & analisis',
+      regionName: 'Wilayah 5: Arena Pengujian',
       startDate: '2027-04-01',
       endDate: '2027-04-20',
-      description: 'Pengujian fungsional, integritas ciphertext, simulasi kebocoran database tanpa kunci, dan benchmark kinerja pada data sintetis.',
+      description:
+        'Pengujian fungsional, integritas ciphertext, simulasi kebocoran database tanpa kunci, dan benchmark kinerja pada data sintetis.',
       deliverables: [
         'Hasil uji fungsional, duplikasi, dan integritas ciphertext',
         'Laporan uji kebocoran database tanpa kunci',
@@ -129,9 +140,11 @@ export const BASELINE_STATE: DashboardState = {
       id: 'phase-6',
       order: 6,
       name: 'Penulisan & semhas',
+      regionName: 'Wilayah 6: Menara Semhas',
       startDate: '2027-04-21',
       endDate: '2027-05-20',
-      description: 'Penulisan Bab IV dan Bab V, konsultasi naskah lengkap, persiapan presentasi, dan pelaksanaan seminar hasil.',
+      description:
+        'Penulisan Bab IV dan Bab V, konsultasi naskah lengkap, persiapan presentasi, dan pelaksanaan seminar hasil.',
       deliverables: [
         'Draft lengkap Bab IV dan Bab V',
         'Naskah lengkap disetujui untuk semhas',
@@ -140,7 +153,7 @@ export const BASELINE_STATE: DashboardState = {
       checklist: [
         { id: 'c-6-1', label: 'Bab IV dan Bab V selesai ditulis', done: false },
         { id: 'c-6-2', label: 'Konsultasi naskah lengkap selesai', done: false },
-        { id: 'c-6-3', label: 'Seminar hasil terlaksana', done: false },
+        { id: 'c-6-3', label: 'Boss Semhas terlaksana sesuai jadwal resmi', done: false },
       ],
       blockers: '',
       status: 'Belum dimulai',
@@ -150,9 +163,11 @@ export const BASELINE_STATE: DashboardState = {
       id: 'phase-7',
       order: 7,
       name: 'Finalisasi',
+      regionName: 'Wilayah 7: Puncak Sidang',
       startDate: '2027-05-21',
       endDate: '2027-06-12',
-      description: 'Penyelesaian revisi semhas, persiapan dan pelaksanaan sidang akhir (jika diwajibkan), revisi akhir, serta administrasi tugas akhir.',
+      description:
+        'Penyelesaian revisi semhas, persiapan dan pelaksanaan sidang akhir (jika diwajibkan), revisi akhir, serta administrasi tugas akhir.',
       deliverables: [
         'Revisi semhas selesai',
         'Sidang akhir terlaksana sesuai jadwal resmi',
@@ -160,7 +175,7 @@ export const BASELINE_STATE: DashboardState = {
       ],
       checklist: [
         { id: 'c-7-1', label: 'Revisi semhas disetujui', done: false },
-        { id: 'c-7-2', label: 'Sidang akhir selesai (sesuai ketentuan prodi)', done: false },
+        { id: 'c-7-2', label: 'Boss Sidang Akhir selesai (sesuai ketentuan prodi)', done: false },
         { id: 'c-7-3', label: 'Administrasi tugas akhir selesai', done: false },
       ],
       blockers: '',
@@ -171,9 +186,11 @@ export const BASELINE_STATE: DashboardState = {
       id: 'phase-8',
       order: 8,
       name: 'Buffer',
+      regionName: 'Wilayah 8: Zona Penutup',
       startDate: '2027-06-13',
       endDate: '2027-06-18',
-      description: 'Cadangan waktu untuk menangani revisi atau kelengkapan administrasi tersisa sebelum batas akhir 18 Juni 2027.',
+      description:
+        'Cadangan waktu untuk menangani revisi atau kelengkapan administrasi tersisa sebelum batas akhir 18 Juni 2027.',
       deliverables: ['Seluruh tahapan akademik tugas akhir selesai sebelum batas akhir'],
       checklist: [
         { id: 'c-8-1', label: 'Seluruh revisi dan administrasi terverifikasi selesai', done: false },
@@ -184,92 +201,122 @@ export const BASELINE_STATE: DashboardState = {
     },
   ],
   tasks: [
-    // Fase 1: Persiapan
+    // Fase 1: Persiapan (harian 26 Des 2026 - 5 Jan 2027 sesuai Bagian 8 PRD v1.1)
     {
       id: 't-1',
       phaseId: 'phase-1',
-      title: 'Menyerahkan surat izin ke SMK Barunawati',
-      description: 'Mengantar surat izin penelitian resmi ke bagian tata usaha / panitia SPMB SMK Barunawati Surabaya.',
-      dueDate: '2026-12-28',
+      title: 'Hubungi admin SPMB soal waktu antar surat; cari 5-10 penelitian terdahulu',
+      description: 'Menghubungi admin SPMB SMK Barunawati untuk jadwal pengantaran surat izin dan mengumpulkan 5 sampai 10 referensi penelitian terkait.',
+      dueDate: '2026-12-26',
       priority: 'Tinggi',
       status: 'Belum dimulai',
     },
     {
       id: 't-2',
       phaseId: 'phase-1',
-      title: 'Membuat kerangka Bab I',
-      description: 'Menyusun garis besar latar belakang, rumusan masalah, batasan, tujuan, dan manfaat.',
-      dueDate: '2026-12-31',
-      priority: 'Tinggi',
+      title: 'Bandingkan penelitian: metode, hasil, celah',
+      description: 'Membuat matriks perbandingan 5-10 penelitian terdahulu untuk menemukan celah penelitian dan posisi prototipe.',
+      dueDate: '2026-12-27',
+      priority: 'Sedang',
       status: 'Belum dimulai',
     },
     {
       id: 't-3',
       phaseId: 'phase-1',
-      title: 'Membuat kerangka Bab II',
-      description: 'Menyusun struktur tinjauan pustaka: SPMB, perlindungan data pribadi, AES-256-GCM, dan blind index HMAC-SHA256.',
-      dueDate: '2027-01-02',
+      title: 'Antar surat izin dan minta tanda terima; pelajari AES-256-GCM',
+      description: 'Mengantarkan surat izin resmi dari kampus ke SMK Barunawati Surabaya, meminta bukti terima, dan mempelajari dasar AES-256-GCM.',
+      dueDate: '2026-12-28',
       priority: 'Tinggi',
       status: 'Belum dimulai',
     },
     {
       id: 't-4',
       phaseId: 'phase-1',
-      title: 'Membuat kerangka Bab III',
-      description: 'Menyusun kerangka metode penelitian terapan model prototipe, rancangan pengujian, dan batasan.',
-      dueDate: '2027-01-03',
-      priority: 'Tinggi',
+      title: 'Pelajari HMAC dan blind index; buat diagram alur simpan dan cari',
+      description: 'Memahami konsep HMAC-SHA256 untuk blind index serta menggambar alur enkripsi saat simpan dan pencarian exact-match.',
+      dueDate: '2026-12-29',
+      priority: 'Sedang',
       status: 'Belum dimulai',
     },
     {
       id: 't-5',
       phaseId: 'phase-1',
-      title: 'Mengonfirmasi penerimaan surat izin',
-      description: 'Menghubungi pihak SMK Barunawati untuk memastikan surat diterima dan jadwal observasi 6 Januari 2027.',
-      dueDate: '2027-01-05',
+      title: 'Kerangka Bab I; baca UU PDP soal data anak',
+      description: 'Menyusun kerangka latar belakang, rumusan masalah, batasan, tujuan, serta menelaah ketentuan UU PDP mengenai data pribadi anak.',
+      dueDate: '2026-12-30',
       priority: 'Tinggi',
       status: 'Belum dimulai',
     },
     {
       id: 't-6',
       phaseId: 'phase-1',
-      title: 'Menyiapkan checklist observasi',
-      description: 'Menyusun daftar pertanyaan wawancara dan poin pengamatan alur pengumpulan, penyimpanan, dan akses NIK/KK.',
-      dueDate: '2027-01-05',
-      priority: 'Tinggi',
+      title: 'Rancang ERD, hak akses, pengelolaan kunci',
+      description: 'Merancang skema tabel database, pemisahan kunci AES dan HMAC di luar database, serta batas hak akses.',
+      dueDate: '2026-12-31',
+      priority: 'Sedang',
       status: 'Belum dimulai',
     },
     {
       id: 't-7',
       phaseId: 'phase-1',
-      title: 'Mempelajari dasar AES-256-GCM',
-      description: 'Memahami konsep nonce/IV, authentication tag, dan pemisahan kunci pada enkripsi terautentikasi.',
-      dueDate: '2027-01-05',
-      priority: 'Sedang',
+      title: 'Istirahat (Hari libur tahun baru)',
+      description: 'Hari istirahat terjadwal. Tidak ada penalti XP maupun pengurangan progres.',
+      dueDate: '2027-01-01',
+      priority: 'Rendah',
       status: 'Belum dimulai',
+      isRestDay: true,
+      excludedFromProgress: true,
+      excludeReason: 'Hari istirahat terjadwal (PRD v1.1 tanpa hukuman).',
     },
     {
       id: 't-8',
       phaseId: 'phase-1',
-      title: 'Mempelajari dasar HMAC-SHA256',
-      description: 'Memahami konsep blind index untuk pencarian exact-match 16 digit tanpa membuka plaintext.',
-      dueDate: '2027-01-05',
-      priority: 'Sedang',
+      title: 'Kerangka Bab II; coba enkripsi dan blind index dengan data tiruan',
+      description: 'Menyusun kerangka tinjauan pustaka dan melakukan uji coba kecil enkripsi AES-256-GCM serta blind index pada data tiruan.',
+      dueDate: '2027-01-02',
+      priority: 'Tinggi',
       status: 'Belum dimulai',
     },
-
-    // Fase 2: Observasi & proposal
     {
       id: 't-9',
-      phaseId: 'phase-2',
-      title: 'Observasi awal alur SPMB',
-      description: 'Mengamati proses pendaftaran murid baru pada cloning/alur sistem yang digunakan sekolah.',
-      dueDate: '2027-01-10',
+      phaseId: 'phase-1',
+      title: 'Kerangka Bab III; uji duplikat dan ubah ciphertext',
+      description: 'Menyusun kerangka metodologi prototipe serta menguji deteksi duplikasi NIK dan verifikasi integritas saat ciphertext diubah.',
+      dueDate: '2027-01-03',
       priority: 'Tinggi',
       status: 'Belum dimulai',
     },
     {
       id: 't-10',
+      phaseId: 'phase-1',
+      title: 'Konsultasi pembimbing, jika bisa dihubungi',
+      description: 'Menghubungi dosen pembimbing untuk konfirmasi kesesuaian judul surat izin dan arah observasi awal.',
+      dueDate: '2027-01-04',
+      priority: 'Tinggi',
+      status: 'Belum dimulai',
+    },
+    {
+      id: 't-11',
+      phaseId: 'phase-1',
+      title: 'Konfirmasi surat; siapkan checklist dan pertanyaan observasi',
+      description: 'Memastikan kesiapan observasi 6 Januari 2027 bersama pihak sekolah serta menyiapkan instrumen checklist dan pertanyaan wawancara.',
+      dueDate: '2027-01-05',
+      priority: 'Tinggi',
+      status: 'Belum dimulai',
+    },
+
+    // Fase 2: Observasi & proposal
+    {
+      id: 't-12',
+      phaseId: 'phase-2',
+      title: 'Observasi awal alur SPMB di sekolah (termasuk cek apakah NIK/KK disimpan)',
+      description: 'Melakukan observasi perdana di SMK Barunawati Surabaya, memastikan input NIK/Nomor KK pada biodata setelah login, dan konfirmasi izin pemakaian cloning website SPMB (tanpa data asli).',
+      dueDate: '2027-01-06',
+      priority: 'Tinggi',
+      status: 'Belum dimulai',
+    },
+    {
+      id: 't-13',
       phaseId: 'phase-2',
       title: 'Wawancara panitia SPMB',
       description: 'Menggali alur kerja panitia saat menerima, mencari, dan memverifikasi NIK/KK tanpa meminta data pribadi asli siswa.',
@@ -278,7 +325,7 @@ export const BASELINE_STATE: DashboardState = {
       status: 'Belum dimulai',
     },
     {
-      id: 't-11',
+      id: 't-14',
       phaseId: 'phase-2',
       title: 'Identifikasi kebutuhan sistem',
       description: 'Merumuskan kebutuhan fungsional dan nonfungsional perlindungan NIK dan Nomor KK pada prototipe.',
@@ -287,7 +334,7 @@ export const BASELINE_STATE: DashboardState = {
       status: 'Belum dimulai',
     },
     {
-      id: 't-12',
+      id: 't-15',
       phaseId: 'phase-2',
       title: 'Draft Bab I',
       description: 'Menulis naskah lengkap Bab I berdasarkan kerangka dan konfirmasi kesesuaian judul dengan pembimbing.',
@@ -296,16 +343,16 @@ export const BASELINE_STATE: DashboardState = {
       status: 'Belum dimulai',
     },
     {
-      id: 't-13',
+      id: 't-16',
       phaseId: 'phase-2',
       title: 'Draft Bab II',
-      description: 'Menulis tinjauan pustaka lengkap serta landasan teori kriptografi dan SPMB.',
+      description: 'Menulis tinjauan pustaka lengkap serta landasan teori kriptografi, UU PDP, dan SPMB.',
       dueDate: '2027-01-23',
       priority: 'Tinggi',
       status: 'Belum dimulai',
     },
     {
-      id: 't-14',
+      id: 't-17',
       phaseId: 'phase-2',
       title: 'Draft Bab III',
       description: 'Menulis metodologi penelitian, arsitektur prototipe, dan skenario pengujian data sintetis.',
@@ -314,7 +361,7 @@ export const BASELINE_STATE: DashboardState = {
       status: 'Belum dimulai',
     },
     {
-      id: 't-15',
+      id: 't-18',
       phaseId: 'phase-2',
       title: 'Konsultasi proposal ke pembimbing',
       description: 'Membahas draft Bab I sampai III dan menyelaraskan judul penelitian sebelum pendaftaran sempro.',
@@ -326,7 +373,7 @@ export const BASELINE_STATE: DashboardState = {
 
     // Fase 3: Sempro & revisi
     {
-      id: 't-16',
+      id: 't-19',
       phaseId: 'phase-3',
       title: 'Finalisasi proposal dan administrasi sempro',
       description: 'Melengkapi berkas pendaftaran seminar proposal sesuai ketentuan program studi.',
@@ -335,7 +382,7 @@ export const BASELINE_STATE: DashboardState = {
       status: 'Belum dimulai',
     },
     {
-      id: 't-17',
+      id: 't-20',
       phaseId: 'phase-3',
       title: 'Menyiapkan slide presentasi sempro',
       description: 'Menyusun materi presentasi latar belakang, metode prototipe, dan batasan penelitian.',
@@ -344,7 +391,7 @@ export const BASELINE_STATE: DashboardState = {
       status: 'Belum dimulai',
     },
     {
-      id: 't-18',
+      id: 't-21',
       phaseId: 'phase-3',
       title: 'Mengikuti sempro dan menyelesaikan revisi',
       description: 'Melaksanakan sempro sesuai jadwal resmi kampus dan mencatat seluruh masukan penguji.',
@@ -355,7 +402,7 @@ export const BASELINE_STATE: DashboardState = {
 
     // Fase 4: Analisis & prototipe
     {
-      id: 't-19',
+      id: 't-22',
       phaseId: 'phase-4',
       title: 'Analisis kebutuhan, ancaman, dan perancangan database',
       description: 'Menyusun model ancaman kolom database dan skema tabel dengan pemisahan kunci AES serta HMAC di luar database.',
@@ -364,7 +411,7 @@ export const BASELINE_STATE: DashboardState = {
       status: 'Belum dimulai',
     },
     {
-      id: 't-20',
+      id: 't-23',
       phaseId: 'phase-4',
       title: 'Implementasi AES-256-GCM dan alur enkripsi/dekripsi',
       description: 'Menerapkan enkripsi dan dekripsi NIK serta Nomor KK pada cloning website SPMB.',
@@ -373,7 +420,7 @@ export const BASELINE_STATE: DashboardState = {
       status: 'Belum dimulai',
     },
     {
-      id: 't-21',
+      id: 't-24',
       phaseId: 'phase-4',
       title: 'Implementasi blind index HMAC-SHA256, exact-match, duplikasi, dan masking',
       description: 'Menambahkan pencarian 16 digit exact-match, pengecekan duplikasi NIK, masking tampilan, serta uji integrasi awal.',
@@ -384,7 +431,7 @@ export const BASELINE_STATE: DashboardState = {
 
     // Fase 5: Pengujian & analisis
     {
-      id: 't-22',
+      id: 't-25',
       phaseId: 'phase-5',
       title: 'Pengujian fungsional, duplikasi, integritas, dan kebocoran database',
       description: 'Menguji validitas ciphertext, deteksi duplikasi NIK, dan simulasi pembacaan tabel tanpa kunci.',
@@ -393,7 +440,7 @@ export const BASELINE_STATE: DashboardState = {
       status: 'Belum dimulai',
     },
     {
-      id: 't-23',
+      id: 't-26',
       phaseId: 'phase-5',
       title: 'Pengujian kinerja 1.000, 10.000, dan 100.000 data sintetis',
       description: 'Mengukur waktu proses enkripsi, pencarian blind index, dan penggunaan ruang penyimpanan.',
@@ -404,7 +451,7 @@ export const BASELINE_STATE: DashboardState = {
 
     // Fase 6: Penulisan & semhas
     {
-      id: 't-24',
+      id: 't-27',
       phaseId: 'phase-6',
       title: 'Menulis Bab IV dan Bab V',
       description: 'Mendokumentasikan implementasi prototipe, hasil pengujian kinerja/keamanan, dan kesimpulan.',
@@ -413,7 +460,7 @@ export const BASELINE_STATE: DashboardState = {
       status: 'Belum dimulai',
     },
     {
-      id: 't-25',
+      id: 't-28',
       phaseId: 'phase-6',
       title: 'Konsultasi naskah lengkap dan presentasi semhas',
       description: 'Finalisasi naskah bersama dosen pembimbing dan menyiapkan slide seminar hasil.',
@@ -422,7 +469,7 @@ export const BASELINE_STATE: DashboardState = {
       status: 'Belum dimulai',
     },
     {
-      id: 't-26',
+      id: 't-29',
       phaseId: 'phase-6',
       title: 'Mengikuti semhas sesuai jadwal resmi dan mencatat revisi',
       description: 'Melaksanakan seminar hasil sesuai jadwal kampus dan mendokumentasikan poin perbaikan.',
@@ -433,7 +480,7 @@ export const BASELINE_STATE: DashboardState = {
 
     // Fase 7: Finalisasi
     {
-      id: 't-27',
+      id: 't-30',
       phaseId: 'phase-7',
       title: 'Menyelesaikan revisi semhas dan persiapan sidang akhir',
       description: 'Memperbaiki naskah/prototipe pasca semhas dan menyiapkan berkas sidang akhir jika diwajibkan.',
@@ -442,7 +489,7 @@ export const BASELINE_STATE: DashboardState = {
       status: 'Belum dimulai',
     },
     {
-      id: 't-28',
+      id: 't-31',
       phaseId: 'phase-7',
       title: 'Sidang akhir, revisi akhir, dan administrasi tugas akhir',
       description: 'Mengikuti sidang sesuai jadwal resmi dan menyelesaikan seluruh administrasi pengesahan.',
@@ -453,7 +500,7 @@ export const BASELINE_STATE: DashboardState = {
 
     // Fase 8: Buffer
     {
-      id: 't-29',
+      id: 't-32',
       phaseId: 'phase-8',
       title: 'Cadangan penyelesaian revisi atau administrasi tersisa',
       description: 'Memastikan tidak ada syarat akademik atau administratif yang tertinggal sebelum 18 Juni 2027.',
@@ -469,7 +516,7 @@ export const BASELINE_STATE: DashboardState = {
       targetDate: '2027-01-05',
       status: 'Belum dimulai',
       isOfficialSchedule: false,
-      notes: 'Batas konfirmasi awal sebelum observasi 6 Jan 2027.',
+      notes: 'Surat dari kampus sudah dibuat; tinggal diantar dan dikonfirmasi sebelum 6 Jan 2027.',
     },
     {
       id: 'm-2',
@@ -484,7 +531,9 @@ export const BASELINE_STATE: DashboardState = {
       targetDate: '2027-02-20',
       status: 'Belum dimulai',
       isOfficialSchedule: true,
-      notes: 'Target pribadi; sesuaikan tanggal setelah jadwal resmi kampus terbit.',
+      isBoss: true,
+      bossTitle: 'Boss 1: Seminar Proposal',
+      notes: 'Boss baru kalah setelah sempro benar-benar dilaksanakan sesuai jadwal resmi.',
     },
     {
       id: 'm-4',
@@ -499,7 +548,9 @@ export const BASELINE_STATE: DashboardState = {
       targetDate: '2027-05-20',
       status: 'Belum dimulai',
       isOfficialSchedule: true,
-      notes: 'Target pribadi; sesuaikan dengan kalender akademik resmi.',
+      isBoss: true,
+      bossTitle: 'Boss 2: Seminar Hasil',
+      notes: 'Boss baru kalah setelah semhas benar-benar dilaksanakan sesuai jadwal resmi.',
     },
     {
       id: 'm-6',
@@ -507,7 +558,9 @@ export const BASELINE_STATE: DashboardState = {
       targetDate: '2027-06-12',
       status: 'Belum dimulai',
       isOfficialSchedule: true,
-      notes: 'Target pribadi sebelum periode buffer 13 sampai 18 Juni 2027.',
+      isBoss: true,
+      bossTitle: 'Boss 3: Sidang Akhir',
+      notes: 'Boss baru kalah setelah sidang akhir benar-benar dilaksanakan.',
     },
   ],
   risks: [
@@ -608,6 +661,15 @@ export const BASELINE_STATE: DashboardState = {
       content:
         'Judul pada surat izin masih lebih umum dibandingkan judul kerja penelitian. Pastikan kesesuaian judul dikonfirmasi kepada dosen pembimbing sebelum proposal difinalisasi.',
       followUp: 'Bawa perbandingan judul saat konsultasi pertama dengan dosen pembimbing.',
+    },
+    {
+      id: 'n-2',
+      date: '2026-12-26',
+      category: 'Observasi sekolah',
+      title: 'Konfirmasi form biodata NIK/KK dan izin cloning SPMB',
+      content:
+        'Form pendaftaran awal SPMB yang publik belum meminta NIK atau Nomor KK. Saat observasi 6 Januari 2027, konfirmasikan apakah pengisian NIK/KK terdapat di biodata setelah login, serta pastikan sekolah/pengembang mengizinkan penggunaan cloning website SPMB untuk prototipe tanpa data asli.',
+      followUp: 'Masukkan poin cek biodata setelah login dan izin cloning SPMB ke checklist observasi.',
     },
   ],
   weeklyReviews: [],

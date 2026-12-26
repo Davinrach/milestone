@@ -1,6 +1,6 @@
 # PRD — Dashboard Progress Skripsi 2027
 
-**Versi:** 1.0  
+**Versi:** 1.1  
 **Tanggal dokumen:** 26 Desember 2026  
 **Pemilik:** Mahasiswa Sistem Informasi  
 **Periode proyek:** 26 Desember 2026 – 18 Juni 2027  
@@ -37,17 +37,18 @@ Mahasiswa berada di semester 7 dan sedang mempersiapkan tugas akhir. Kondisi awa
 - Belum memiliki jadwal sempro.
 - Bab I, Bab II, dan Bab III belum mulai ditulis.
 - Surat izin penelitian ke SMK Barunawati Surabaya belum diserahkan.
-- Rencana mulai penelitian/observasi: **6 Januari 2027**.
+- Observasi dijadwalkan mulai **6 Januari 2027**; surat dari kampus sudah dibuat dan tinggal diantar.
+- Form pendaftaran awal SPMB yang publik tidak meminta NIK/Nomor KK; keberadaannya di biodata setelah login perlu dikonfirmasi.
 - Periode penelitian pada surat: **6 Januari–6 Mei 2027**.
 - Batas akhir seluruh proses tugas akhir: **18 Juni 2027**.
-- Sudah tersedia cloning website SPMB untuk dikembangkan menjadi prototipe penelitian.
+- Sudah tersedia cloning website SPMB untuk dikembangkan menjadi prototipe penelitian. Pastikan sekolah/pengembang mengizinkan penggunaannya, dan jangan memakai data asli.
 - Pengguna berencana mempelajari AES-256-GCM dan HMAC-SHA256 sebagai persiapan teknis.
 
 ### Ringkasan topik penelitian
 
 **Judul kerja:**
 
-Perlindungan Data NIK dan Nomor KK Menggunakan AES-256-GCM dengan Blind Index HMAC-SHA256 pada Sistem Penerimaan Murid Baru (Studi Kasus: SMK Barunawati Surabaya).
+Rancang Bangun Prototipe Perlindungan Data NIK dan Nomor KK Menggunakan AES-256-GCM dengan Blind Index HMAC-SHA256 pada Sistem Penerimaan Murid Baru (Studi Kasus: SMK Barunawati Surabaya).
 
 **Rancangan metode:** penelitian terapan dengan model pengembangan prototipe.
 
@@ -186,7 +187,7 @@ Fase awal yang direncanakan:
 
 | Fase | Periode target | Hasil utama |
 |---|---|---|
-| Persiapan | 26 Des 2026–5 Jan 2027 | Surat diserahkan, instrumen dan kerangka proposal siap |
+| Persiapan | 26 Des 2026–5 Jan 2027 | Surat diserahkan, pertanyaan observasi, kerangka proposal, dan uji coba kecil enkripsi |
 | Observasi & proposal | 6–31 Jan 2027 | Observasi awal dan draft Bab I–III |
 | Sempro & revisi | 1–20 Feb 2027 | Sempro dan revisi proposal |
 | Analisis & prototipe | 21 Feb–31 Mar 2027 | Prototipe SPMB dengan mekanisme perlindungan data |
@@ -321,24 +322,28 @@ Tampilkan riwayat evaluasi berdasarkan minggu.
 
 Daftar berikut adalah baseline yang dapat dimasukkan ke dashboard. Tanggal bersifat target pribadi dan dapat direvisi.
 
-### Persiapan — 26 Desember 2026–5 Januari 2027
+### Persiapan — 26 Desember 2026–6 Januari 2027 (per hari)
 
-| Tugas | Target | Prioritas |
+| Tanggal | Quest | Prioritas |
 |---|---|---|
-| Menyerahkan surat izin ke SMK Barunawati | 28 Des | Tinggi |
-| Mengonfirmasi penerimaan surat | 5 Jan | Tinggi |
-| Membuat kerangka Bab I | 31 Des | Tinggi |
-| Membuat kerangka Bab II | 2 Jan | Tinggi |
-| Membuat kerangka Bab III | 3 Jan | Tinggi |
-| Menyiapkan checklist observasi | 5 Jan | Tinggi |
-| Mempelajari dasar AES-256-GCM | 5 Jan | Sedang |
-| Mempelajari dasar HMAC-SHA256 | 5 Jan | Sedang |
+| Sab, 26 Des | Hubungi admin SPMB soal waktu antar surat; cari 5–10 penelitian terdahulu | Tinggi |
+| Min, 27 Des | Bandingkan penelitian: metode, hasil, celah | Sedang |
+| Sen, 28 Des | Antar surat izin dan minta tanda terima; pelajari AES-256-GCM | Tinggi |
+| Sel, 29 Des | Pelajari HMAC dan blind index; buat diagram alur simpan dan cari | Sedang |
+| Rab, 30 Des | Kerangka Bab I; baca UU PDP soal data anak | Tinggi |
+| Kam, 31 Des | Rancang ERD, hak akses, pengelolaan kunci | Sedang |
+| Jum, 1 Jan | Istirahat | - |
+| Sab, 2 Jan | Kerangka Bab II; coba enkripsi dan blind index dengan data tiruan | Tinggi |
+| Min, 3 Jan | Kerangka Bab III; uji duplikat dan ubah ciphertext | Tinggi |
+| Sen, 4 Jan | Konsultasi pembimbing, jika bisa dihubungi | Tinggi |
+| Sel, 5 Jan | Konfirmasi surat; siapkan checklist dan pertanyaan observasi | Tinggi |
+| Rab, 6 Jan | Observasi awal di sekolah | Tinggi |
 
 ### Observasi & proposal — 6–31 Januari 2027
 
 | Tugas | Target | Prioritas |
 |---|---|---|
-| Observasi awal alur SPMB | 10 Jan | Tinggi |
+| Observasi awal alur SPMB (termasuk apakah NIK/KK disimpan) | 6 Jan | Tinggi |
 | Wawancara panitia | 14 Jan | Tinggi |
 | Identifikasi kebutuhan sistem | 17 Jan | Tinggi |
 | Draft Bab I | 18 Jan | Tinggi |
@@ -425,6 +430,17 @@ Pengingat ini adalah aturan manajemen proyek pribadi, bukan ketentuan resmi kamp
 - Tanggal dan progres mudah dipindai.
 - Hindari terlalu banyak grafik dekoratif.
 - Prioritaskan tampilan desktop, tetap responsif di tablet dan ponsel.
+
+### Tema game: "Petualangan Skripsi"
+
+- **Peta dunia:** delapan fase tampil sebagai delapan wilayah yang dilalui berurutan; posisi sekarang ditandai avatar orisinal.
+- **Quest:** tugas tampil sebagai kartu quest. Prioritas Tinggi 30 XP, Sedang 20 XP, Rendah 10 XP.
+- **Level:** naik setiap 100 XP. XP hanya hiburan; progres resmi tetap dihitung sesuai bagian 12.
+- **Boss:** sempro, semhas, dan sidang. Boss baru kalah setelah benar-benar dilaksanakan.
+- **Lencana:** misalnya Surat Terkirim, Observasi Perdana, Proposal Siap.
+- **Jalur cadangan:** Plan B tampil sebagai rute alternatif di peta, aktif hanya setelah dikonfirmasi.
+- **Tanpa hukuman:** tidak ada XP yang hilang atau streak yang hangus; hari istirahat sah.
+- **Keterbacaan:** tanggal dan status tetap berupa teks; animasi singkat saat quest selesai dan dapat dimatikan.
 
 ### Rekomendasi layout Overview
 
@@ -556,6 +572,7 @@ Untuk versi awal, gunakan bobot fase yang sama atau tampilkan progres per fase t
 ### P0 — Wajib untuk versi pertama
 
 - Overview dashboard.
+- Peta fase, kartu quest, XP, dan level (lencana dan animasi masuk P1).
 - Timeline fase.
 - Daftar tugas.
 - Perubahan status tugas.
@@ -587,6 +604,7 @@ Untuk versi awal, gunakan bobot fase yang sama atau tampilkan progres per fase t
 
 MVP dianggap selesai apabila:
 
+- [ ] Menyelesaikan quest menambah XP, dan membatalkannya mengurangi XP yang sama.
 - [ ] Dashboard menampilkan judul penelitian dan target 18 Juni 2027.
 - [ ] Seluruh fase Januari–Juni tampil berurutan.
 - [ ] Setiap fase memiliki tanggal dan output.

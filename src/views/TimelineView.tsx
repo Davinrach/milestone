@@ -74,7 +74,14 @@ export function TimelineView({
               {state.milestones.map((m) => (
                 <tr key={m.id}>
                   <td>
-                    <strong>{m.title}</strong>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}>
+                      <strong>{m.title}</strong>
+                      {m.isBoss && (
+                        <span className={m.status === 'Selesai' ? 'badge badge-green' : 'badge badge-red'}>
+                          {m.status === 'Selesai' ? 'Boss Dikalahkan' : m.bossTitle ?? 'Boss'}
+                        </span>
+                      )}
+                    </div>
                     {m.notes && (
                       <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '0.125rem' }}>
                         {m.notes}

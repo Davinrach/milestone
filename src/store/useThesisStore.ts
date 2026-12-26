@@ -12,11 +12,18 @@ import type {
   WeeklyReview,
 } from '../types/thesis';
 import { getTodayIso } from '../utils/date';
+import { getTaskXp } from '../utils/progress';
 
-const STORAGE_KEY = 'skripsi_dashboard_2027_v1';
+const STORAGE_KEY = 'skripsi_dashboard_2027_v1_1';
 const THEME_KEY = 'skripsi_dashboard_theme_v1';
 
 export type ThemeMode = 'light' | 'dark';
+
+export interface XpEvent {
+  id: number;
+  title: string;
+  delta: number;
+}
 
 function loadInitialState(): DashboardState {
   try {
@@ -29,6 +36,10 @@ function loadInitialState(): DashboardState {
     return {
       ...BASELINE_STATE,
       ...parsed,
+      project: {
+        ...BASELINE_STATE.project,
+        ...parsed.project,
+      },
     };
   } catch {
     return BASELINE_STATE;
@@ -48,6 +59,7 @@ function loadInitialTheme(): ThemeMode {
 export function useThesisStore() {
   const [state, setState] = useState<DashboardState>(loadInitialState);
   const [theme, setTheme] = useState<ThemeMode>(loadInitialTheme);
+  const [lastXpEvent, setLastXpEvent] = useState<XpEvent | null>(null);
 
   useEffect(() => {
     try {
@@ -66,23 +78,43 @@ export function useThesisStore() {
     }
   }, [theme]);
 
+  useEffect(() => {
+    if (!lastXpEvent) return;
+    const timer = window.setTimeout(() => setLastXpEvent(null), 3200);
+    return () => window.clearTimeout(timer);
+  }, [lastXpEvent]);
+
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   }, []);
 
   const updateTaskStatus = useCallback((taskId: string, status: TaskStatus) => {
-    setState((prev) => ({
-      ...prev,
-      tasks: prev.tasks.map((t) =>
-        t.id === taskId
-          ? {
-              ...t,
-              status,
-              completedAt: status === 'Selesai' ? getTodayIso() : undefined,
-            }
-          : t
-      ),
-    }));
+    setState((prev) => {
+      const target = prev.tasks.find((t) => t.id === taskId);
+      if (target && target.status !== status) {
+        const xpValue = getTaskXp(target);
+        if (xpValue > 0) {
+          if (status === 'Selesai') {
+            setLastXpEvent({ id: Date.now(), title: target.title, delta: xpValue });
+          } else if (target.status === 'Selesai') {
+            setLastXpEvent({ id: Date.now(), title: target.title, delta: -xpValue });
+          }
+        }
+      }
+
+      return {
+        ...prev,
+        tasks: prev.tasks.map((t) =>
+          t.id === taskId
+            ? {
+                ...t,
+                status,
+                completedAt: status === 'Selesai' ? getTodayIso() : undefined,
+              }
+            : t
+        ),
+      };
+    });
   }, []);
 
   const addTask = useCallback((task: Omit<Task, 'id'>) => {
@@ -199,15 +231,24 @@ export function useThesisStore() {
 
   const resetToBaseline = useCallback(() => {
     setState(BASELINE_STATE);
+    setLastXpEvent(null);
   }, []);
 
   const importState = useCallback((next: DashboardState) => {
-    setState(next);
+    setState({
+      ...BASELINE_STATE,
+      ...next,
+      project: {
+        ...BASELINE_STATE.project,
+        ...next.project,
+      },
+    });
   }, []);
 
   return {
     state,
     theme,
+    lastXpEvent,
     toggleTheme,
     updateTaskStatus,
     addTask,

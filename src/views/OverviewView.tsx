@@ -1,7 +1,8 @@
-import { PriorityBadge, RiskStatusBadge, TaskStatusBadge } from '../components/StatusBadge';
+import { AdventureMap } from '../components/AdventureMap';
+import { PriorityBadge, TaskStatusBadge, XpBadge } from '../components/StatusBadge';
 import type { DashboardState, NavSection, Priority, TaskStatus } from '../types/thesis';
 import { daysBetween, formatDateId, formatDateShortId, getTodayIso, isTaskOverdue } from '../utils/date';
-import { computeOverallProgress, computePhaseProgress } from '../utils/progress';
+import { computeOverallProgress, computeXpStats } from '../utils/progress';
 
 interface OverviewViewProps {
   state: DashboardState;
@@ -25,6 +26,7 @@ export function OverviewView({
   const todayIso = getTodayIso();
   const daysRemaining = daysBetween(todayIso, state.project.targetEndDate);
   const overallProgress = computeOverallProgress(state.phases, state.tasks);
+  const xpStats = computeXpStats(state.tasks);
 
   const activePhase =
     state.phases.find((p) => p.status === 'Dikerjakan') ??
@@ -33,7 +35,9 @@ export function OverviewView({
 
   const nextMilestone = state.milestones.find((m) => m.status !== 'Selesai');
 
-  const activeTasks = state.tasks.filter((t) => !t.excludedFromProgress && t.status !== 'Selesai');
+  const activeTasks = state.tasks.filter(
+    (t) => !t.excludedFromProgress && !t.isRestDay && t.status !== 'Selesai'
+  );
   const overdueTasks = activeTasks.filter((t) => isTaskOverdue(t.dueDate, t.status, todayIso));
 
   const topThreeTasks = [...activeTasks]
@@ -69,20 +73,20 @@ export function OverviewView({
         <div className="surface" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1rem' }}>
           <div>
             <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-              Posisi Pengerjaan Skripsi
+              Petualangan Skripsi | Versi PRD {state.project.version}
             </p>
             <h1 style={{ fontSize: 'clamp(1.25rem, 2.2vw, 1.625rem)', marginTop: '0.25rem' }}>
               {state.project.shortTitle}
             </h1>
             <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', marginTop: '0.375rem' }}>
-              Objek: {state.project.caseStudy} | Jalur aktif: Plan {state.project.currentPlan}
+              Objek: {state.project.caseStudy} | Jalur aktif: Plan {state.project.currentPlan} | Level {xpStats.level} ({xpStats.totalXp} XP)
             </p>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem' }}>
               <span style={{ fontWeight: 600, fontSize: '0.9375rem' }}>
-                Progres Keseluruhan (8 Fase)
+                Progres Resmi Keseluruhan (8 Fase)
               </span>
               <span className="tabular-nums" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--accent-text)' }}>
                 {overallProgress}%
@@ -92,7 +96,7 @@ export function OverviewView({
               <div className="progress-fill" style={{ width: `${overallProgress}%` }} />
             </div>
             <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-              Dihitung dari rata-rata progres tugas selesai di setiap fase (bukan dari berlalunya tanggal).
+              Dihitung dari rata-rata tugas selesai di setiap fase sesuai Bagian 12 (bukan dari XP atau berlalunya tanggal).
             </p>
           </div>
         </div>
@@ -111,16 +115,16 @@ export function OverviewView({
             </span>
           </div>
           <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '0.75rem' }}>
-            <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', display: 'block' }}>Fase Aktif</span>
+            <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', display: 'block' }}>Wilayah / Fase Aktif</span>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginTop: '0.25rem' }}>
               <strong>{activePhase ? `${activePhase.order}. ${activePhase.name}` : '-'}</strong>
               {activePhase && <TaskStatusBadge status={activePhase.status} />}
             </div>
           </div>
           <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '0.75rem' }}>
-            <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', display: 'block' }}>Milestone Berikutnya</span>
+            <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', display: 'block' }}>Milestone / Boss Berikutnya</span>
             <div style={{ marginTop: '0.25rem' }}>
-              <strong>{nextMilestone ? nextMilestone.title : 'Semua milestone selesai'}</strong>
+              <strong>{nextMilestone ? (nextMilestone.bossTitle ?? nextMilestone.title) : 'Semua milestone selesai'}</strong>
               {nextMilestone && (
                 <p className="tabular-nums" style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
                   Target: {formatDateId(nextMilestone.targetDate)} {nextMilestone.isOfficialSchedule ? '(Menunggu jadwal resmi)' : '(Target pribadi)'}
@@ -131,39 +135,39 @@ export function OverviewView({
         </div>
       </section>
 
-      {/* Overdue Warning */}
+      {/* Overdue Warning (no XP penalty) */}
       {overdueTasks.length > 0 && (
         <div className="callout callout-red" role="alert">
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
             <div>
-              <strong>Perhatian: {overdueTasks.length} tugas melewati tenggat.</strong> Tugas terdekat yang terlambat: {overdueTasks[0].title} (tenggat {formatDateId(overdueTasks[0].dueDate)}).
+              <strong>Perhatian: {overdueTasks.length} quest melewati tenggat.</strong> Quest terdekat: {overdueTasks[0].title} (tenggat {formatDateId(overdueTasks[0].dueDate)}). Tidak ada penalti XP; selesaikan sesuai prioritas berikutnya.
             </div>
             <button type="button" className="btn btn-sm" onClick={() => onNavigate('tasks')}>
-              Lihat Daftar Tugas
+              Lihat Daftar Quest
             </button>
           </div>
         </div>
       )}
 
-      {/* Next 3 Priority Tasks */}
+      {/* Next 3 Priority Quests */}
       <section className="surface" aria-labelledby="heading-next-tasks">
         <div className="section-header">
           <div>
             <h2 id="heading-next-tasks" className="section-title">
-              Tiga Tugas Terpenting Berikutnya
+              Tiga Quest Terpenting Berikutnya
             </h2>
             <p className="section-subtitle">
-              Diurutkan berdasarkan tenggat terdekat dan tingkat prioritas.
+              Diurutkan berdasarkan tenggat terdekat dan tingkat prioritas (Tinggi 30 XP, Sedang 20 XP, Rendah 10 XP).
             </p>
           </div>
           <button type="button" className="btn btn-sm" onClick={() => onNavigate('tasks')}>
-            Kelola Semua Tugas ({activeTasks.length} aktif)
+            Kelola Semua Quest ({activeTasks.length} aktif)
           </button>
         </div>
 
         {topThreeTasks.length === 0 ? (
           <div className="surface-subtle">
-            <p>Semua tugas aktif saat ini sudah selesai. Anda dapat menambah tugas baru atau meninjau fase berikutnya di menu Tasks.</p>
+            <p>Semua quest aktif saat ini sudah selesai. Anda dapat menambah quest baru atau meninjau fase berikutnya di menu Tasks.</p>
           </div>
         ) : (
           <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -185,6 +189,7 @@ export function OverviewView({
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', marginBottom: '0.25rem' }}>
                       <TaskStatusBadge status={task.status} overdue={overdue} />
                       <PriorityBadge priority={task.priority} />
+                      <XpBadge task={task} />
                       <span className="tabular-nums" style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
                         Tenggat: {formatDateId(task.dueDate)} | Fase: {phaseNameById[task.phaseId] ?? '-'}
                       </span>
@@ -220,47 +225,8 @@ export function OverviewView({
         )}
       </section>
 
-      {/* Compact Timeline Strip */}
-      <section className="surface" aria-labelledby="heading-compact-timeline">
-        <div className="section-header">
-          <div>
-            <h2 id="heading-compact-timeline" className="section-title">
-              Ringkasan Timeline (Des 2026 - Jun 2027)
-            </h2>
-            <p className="section-subtitle">
-              Target kerja pribadi per fase; jadwal sempro, semhas, dan sidang dapat disesuaikan di menu Timeline.
-            </p>
-          </div>
-          <button type="button" className="btn btn-sm" onClick={() => onNavigate('timeline')}>
-            Buka Detail Fase
-          </button>
-        </div>
-
-        <div className="grid-3col">
-          {state.phases.map((phase) => {
-            const prog = computePhaseProgress(phase.id, state.tasks);
-            return (
-              <div key={phase.id} className="surface-subtle" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                  <strong style={{ fontSize: '0.9375rem' }}>
-                    {phase.order}. {phase.name}
-                  </strong>
-                  <TaskStatusBadge status={phase.status} />
-                </div>
-                <p className="tabular-nums" style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-                  {formatDateShortId(phase.startDate)} - {formatDateShortId(phase.endDate)}
-                </p>
-                <div className="progress-track" aria-label={`Progres fase ${phase.name}`}>
-                  <div className="progress-fill" style={{ width: `${prog.percent}%` }} />
-                </div>
-                <p className="tabular-nums" style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-                  {prog.completedCount} dari {prog.activeCount} tugas selesai ({prog.percent}%)
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      {/* World Map ("Petualangan Skripsi"): 8 Regions, Avatar, Bosses, Lencana, Plan B Branch */}
+      <AdventureMap state={state} activePhaseId={activePhase?.id} onNavigate={onNavigate} />
 
       {/* Plan B & Risks + Latest Weekly Review */}
       <div className="grid-2col">
@@ -299,7 +265,7 @@ export function OverviewView({
                 {activeRisks.slice(0, 3).map((risk) => (
                   <li key={risk.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', fontSize: '0.875rem' }}>
                     <span>{risk.title}</span>
-                    <RiskStatusBadge status={risk.status} />
+                    <span className="badge badge-blue">{risk.status}</span>
                   </li>
                 ))}
               </ul>
@@ -311,21 +277,24 @@ export function OverviewView({
           <div className="section-header">
             <div>
               <h2 id="heading-weekly-summary" className="section-title">
-                Evaluasi Mingguan Terakhir
+                Evaluasi Mingguan & Pengingat Observasi
               </h2>
               <p className="section-subtitle">
                 Memantau hambatan lebih awal agar target 18 Juni 2027 tetap terjaga.
               </p>
             </div>
             <button type="button" className="btn btn-sm" onClick={() => onNavigate('notes')}>
-              Isi Evaluasi
+              Buka Research Notes
             </button>
           </div>
 
           {!latestReview ? (
-            <div className="surface-subtle">
-              <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)' }}>
-                Belum ada evaluasi mingguan yang dicatat. Gunakan menu Research Notes untuk mengisi evaluasi minggu pertama Anda.
+            <div className="surface-subtle" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
+                Belum ada evaluasi mingguan yang dicatat. Gunakan menu Research Notes untuk mengisi evaluasi minggu pertama.
+              </p>
+              <p style={{ fontSize: '0.875rem' }}>
+                <strong>Pengingat Observasi 6 Jan 2027:</strong> Form pendaftaran awal SPMB yang publik tidak meminta NIK/Nomor KK; konfirmasikan keberadaannya di biodata setelah login serta izin pemakaian cloning website SPMB.
               </p>
             </div>
           ) : (

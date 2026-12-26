@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Modal } from '../components/Modal';
-import { PriorityBadge, TaskStatusBadge } from '../components/StatusBadge';
+import { PriorityBadge, TaskStatusBadge, XpBadge } from '../components/StatusBadge';
 import type { DashboardState, Priority, Task, TaskStatus } from '../types/thesis';
 import { formatDateId, getTodayIso, isTaskOverdue } from '../utils/date';
+import { computeXpStats } from '../utils/progress';
 
 interface TasksViewProps {
   state: DashboardState;
@@ -40,6 +41,8 @@ export function TasksView({
   const [excludedFromProgress, setExcludedFromProgress] = useState(false);
   const [excludeReason, setExcludeReason] = useState('');
   const [formError, setFormError] = useState('');
+
+  const xpStats = useMemo(() => computeXpStats(state.tasks), [state.tasks]);
 
   const phaseMap = useMemo(
     () => Object.fromEntries(state.phases.map((p) => [p.id, p.name])),
@@ -142,14 +145,14 @@ export function TasksView({
         <div className="section-header">
           <div>
             <h1 id="heading-tasks" className="section-title">
-              Daftar Tugas Skripsi
+              Papan Quest & Daftar Tugas
             </h1>
             <p className="section-subtitle">
-              Menampilkan {filteredTasks.length} dari {state.tasks.length} tugas. Tugas tertunda tetap terlihat agar tidak terlewat.
+              Menampilkan {filteredTasks.length} dari {state.tasks.length} quest | Level {xpStats.level} ({xpStats.totalXp} XP). Menyelesaikan quest menambah XP, membatalkan status Selesai mengurangi XP yang sama.
             </p>
           </div>
           <button type="button" className="btn btn-primary" onClick={openCreateModal}>
-            + Tambah Tugas Baru
+            + Tambah Quest Baru
           </button>
         </div>
 
@@ -284,7 +287,8 @@ export function TasksView({
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', marginBottom: '0.375rem' }}>
                       <TaskStatusBadge status={task.status} overdue={overdue} />
                       <PriorityBadge priority={task.priority} />
-                      {task.excludedFromProgress && (
+                      <XpBadge task={task} />
+                      {task.excludedFromProgress && !task.isRestDay && (
                         <span className="badge badge-neutral">Dikecualikan dari progres</span>
                       )}
                       <span className="tabular-nums" style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>

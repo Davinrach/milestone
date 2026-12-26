@@ -1,4 +1,5 @@
-import type { Priority, RiskStatus, TaskStatus } from '../types/thesis';
+import type { Priority, RiskStatus, Task, TaskStatus } from '../types/thesis';
+import { getTaskXp } from '../utils/progress';
 
 export function TaskStatusBadge({ status, overdue }: { status: TaskStatus; overdue?: boolean }) {
   if (overdue && status !== 'Selesai') {
@@ -27,6 +28,17 @@ export function PriorityBadge({ priority }: { priority: Priority }) {
     case 'Rendah':
       return <span className="badge badge-neutral">Prioritas Rendah</span>;
   }
+}
+
+export function XpBadge({ task }: { task: Task }) {
+  if (task.isRestDay) {
+    return <span className="badge badge-neutral">Hari Istirahat (0 XP)</span>;
+  }
+  const xp = getTaskXp(task);
+  if (xp === 0) {
+    return <span className="badge badge-neutral">0 XP</span>;
+  }
+  return <span className="badge badge-blue tabular-nums">{xp} XP</span>;
 }
 
 export function RiskStatusBadge({ status }: { status: RiskStatus }) {
